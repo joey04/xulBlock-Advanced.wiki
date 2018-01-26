@@ -14,8 +14,6 @@ I'm glad I did. When a broken site needs troubleshooting, it helps to have all m
 
 ## Spoofing rules
 
-They have the same format as per-site switch rules, e.g. `no-large-fonts`.
-
 Enable **global** 3rd-party Referer spoofing by clicking the check box on the Settings tab of the dashboard. This will add the global rule to the My rules tab of the dashboard:
 
 `spoof-3p-referer-to: * true`
