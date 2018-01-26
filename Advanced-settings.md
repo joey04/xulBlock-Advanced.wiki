@@ -8,9 +8,9 @@ These are xBA's additional settings, with links to their full descriptions.
 
 Note that Popup behavior is not identical for all browsers. Be sure to read [the Panel wiki page](https://github.com/joey04/xulBlock-Advanced/wiki/The-Panel) before changing these.
 
-[`popupHeight`](https://github.com/joey04/xulBlock-Advanced/wiki/The-Panel) sets the height of the Popup Panel
+[`popupHeight`](https://github.com/joey04/xulBlock-Advanced/wiki/The-Panel#popup) sets the height of the Popup Panel
 
-[`popupIsHotkey`](https://github.com/joey04/xulBlock-Advanced/wiki/The-Panel) selects `Alt+P` hotkey behavior
+[`popupIsHotkey`](https://github.com/joey04/xulBlock-Advanced/wiki/The-Panel#hotkey-access) selects `Alt+P` hotkey behavior
 
 ### Other
 
