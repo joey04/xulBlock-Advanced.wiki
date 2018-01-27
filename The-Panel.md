@@ -28,7 +28,7 @@ The xBA popup panel height is adjustible. It's 500 pixels by default, but this [
 Opening the panel in a new tab has advantages:
 * It always uses the browser's full height, thus showing the most possible domain connectivity without having to scroll down.
 * As a stand-alone tab, it continues to operate until closed, auto-updating itself for activity of the tab it was launched from.
-* The tab be sent to a new browser window for side-by-side, real-time monitoring of domain connectivity.
+* Send it to a new browser window for side-by-side, real-time monitoring of domain connectivity.
 
 Note that if the panel hotkey is in popup mode, you can still launch a new tab panel from the popup, via `ctrl+shift+click` on the `all` cell.
 
