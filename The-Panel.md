@@ -2,10 +2,10 @@ xulBlock Advanced (xBA) has substantial changes to [the panel](https://github.co
 
 ## Summary
 
-The panel's killer feature is the [domain connectivity matrix](https://github.com/gorhill/uBlock/wiki/Dynamic-filtering:-quick-guide). As Advanced users know, it's common for sites to connect to many more 3rd-parties than we need or want.
+The killer feature of uBO's panel is the [domain connectivity matrix](https://github.com/gorhill/uBlock/wiki/Dynamic-filtering:-quick-guide). As Advanced users know, it's common for sites to connect to many more 3rd-parties than we need or want.
 
 For me, quickly assessing the connectivity of a given site is by far the most frequent uBO operation I've done since activating Advanced mode long ago. In fact, the very first changes I made to uBO were to enhance these assessments:
-* Most of the other panel items distracted from this, so I removed them. (Thus [per-site switches](https://github.com/gorhill/uBlock/wiki/Per-site-switches) must be managed in the dashboard.)
+* Most of the other panel items became a distraction, so I removed them. (Thus [per-site switches](https://github.com/gorhill/uBlock/wiki/Per-site-switches) must be managed in the dashboard.)
 * I removed the panel height restriction to see as many domains as I could without having to scroll.
 * I [created hotkey capability](https://github.com/gorhill/uBlock/issues/2207) to get the workflow I wanted.
 
@@ -21,7 +21,7 @@ The xBA popup panel height is adjustible. It's 500 pixels by default, but this [
 
 `popupHeight` is a string that defaults to `unset`, which is equivalent to `500px`.
 
-**Note:** For some browsers, the popup panel must not extend down to the edge of the browser window, otherwise it causes a serious problem. See below for details.
+Note: For some browsers, the popup panel must not extend down to the edge of the browser window. See below for details.
 
 ### New tab
 
@@ -38,13 +38,13 @@ Note that if the panel hotkey is in popup mode, you can still launch a new tab p
 
 `popupIsHotkey` is `false` by default, opening the panel in a new tab. Set it `true` to open/close the popup instead.
 
-**Note:** For some browsers, the hotkey cannot be used for popup control, as explained below. That's why the default is new tab, which is fully reliable for all browsers.
+Note: For some browsers, the hotkey cannot be used for popup control, as explained below. That's why the default is new tab, which is fully reliable for all browsers.
 
-Also note that the badge icon must be visible for the popup hotkey to work.
+Also note that the popup hotkey is the equivalent of clicking the badge. Thus the badge icon must be visible for the popup hotkey to function.
 
 ## Known problems and workarounds
 
-* **Pale Moon** has a XUL popup widget bug such that a fully vertical popup causes the entire panel to go blank and remain so for every subsequent access of it. The workaround is simple: set `popupHeight` to allow sufficient margin at the bottom, and the popup will work fine every time.
+* **Pale Moon** has a XUL popup widget bug such that a fully vertical popup causes the entire panel to go blank and remain so for every subsequent access of it. The workaround is simple: set `popupHeight` to allow sufficient margin at the bottom. Then restart the browser and the popup will work fine every time.
 
 * **Basilisk** has the same XUL popup bug as Pale Moon. The workaround is the same too.
 
