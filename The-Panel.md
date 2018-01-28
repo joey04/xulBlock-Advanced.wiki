@@ -2,7 +2,7 @@ xulBlock Advanced (xBA) has substantial changes to [the panel](https://github.co
 
 ## Summary
 
-The killer feature of uBO's panel is the [domain connectivity matrix](https://github.com/gorhill/uBlock/wiki/Dynamic-filtering:-quick-guide). As Advanced users know, it's common for sites to connect to many more 3rd-parties than we need or want.
+In Advanced mode, the key feature of uBO's panel is the [domain connectivity matrix](https://github.com/gorhill/uBlock/wiki/Dynamic-filtering:-quick-guide). As Advanced users know, it's common for sites to connect to many more 3rd-parties than we need or want.
 
 For me, quickly assessing the connectivity of a given site is by far the most frequent uBO operation I've done since activating Advanced mode long ago. In fact, the very first changes I made to uBO were to enhance these assessments:
 * Most of the other panel items became a distraction, so I removed them. (Thus [per-site switches](https://github.com/gorhill/uBlock/wiki/Per-site-switches) must be managed in the dashboard.)
@@ -17,7 +17,7 @@ There are two ways to view the panel: either the regular popup or in a new tab.
 
 The popup is what uBO users are accustomed to, i.e. when you click the uBO badge the panel pops up. This works the same in xBA.
 
-The xBA popup panel height is adjustible. It's 500 pixels by default, but this [Advanced setting](https://github.com/joey04/xulBlock-Advanced/wiki/Advanced-settings) can change it, allowing more domains to be viewed:
+The xBA popup panel height is adjustable. It's 500 pixels by default, but this [Advanced setting](https://github.com/joey04/xulBlock-Advanced/wiki/Advanced-settings) can change it, allowing more domains to be viewed:
 
 `popupHeight` is a string that defaults to `unset`, which is equivalent to `500px`.
 
@@ -40,7 +40,7 @@ Note that if the panel hotkey is in popup mode, you can still launch a new tab p
 
 Note: For some browsers, the hotkey cannot be used for popup control, as explained below. That's why the default is new tab, which is fully reliable for all browsers.
 
-Also note that the popup hotkey is the equivalent of clicking the badge. Thus the badge icon must be visible for the popup hotkey to function.
+Also note that the popup hotkey is just like clicking the badge. Thus the badge icon must be visible for the popup hotkey to function.
 
 ## Known problems and workarounds
 
