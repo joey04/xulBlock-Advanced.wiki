@@ -5,7 +5,7 @@ xulBlock Advanced (xBA) has substantial changes to [the panel](https://github.co
 In Advanced mode, the key feature of uBO's panel is the [domain connectivity matrix](https://github.com/gorhill/uBlock/wiki/Dynamic-filtering:-quick-guide). As Advanced users know, it's common for sites to connect to many more 3rd-parties than we need or want.
 
 For me, quickly assessing the connectivity of a given site is by far the most frequent uBO operation I've done since activating Advanced mode long ago. In fact, the very first changes I made to uBO were to enhance these assessments:
-* Most of the other panel items became a distraction, so I removed them. (Thus [per-site switches](https://github.com/gorhill/uBlock/wiki/Per-site-switches) must be managed in the dashboard.)
+* Most of the other panel items became a distraction, so I removed them. (This includes the big whitelist button and [per-site switches](https://github.com/gorhill/uBlock/wiki/Per-site-switches); these rules must be managed in the xBA dashboard.)
 * I removed the panel height restriction to see as many domains as I could without having to scroll.
 * I [created hotkey capability](https://github.com/gorhill/uBlock/issues/2207) to get the workflow I wanted.
 
