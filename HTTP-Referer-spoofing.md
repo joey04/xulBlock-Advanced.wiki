@@ -1,16 +1,22 @@
-xulBlock Advanced (xBA) has the ability to filter every [HTTP Referer](https://en.wikipedia.org/wiki/HTTP_referer) and spoof those of 3rd-party requests via global or per-hostname rules.
+xulBlock Advanced (xBA) has the ability to filter every [HTTP Referer](https://en.wikipedia.org/wiki/HTTP_referer) and spoof those of requests to 3rd-party domains. The spoofed value will always be the scheme + hostname of the request recipient.
 
-For a good explanation of the privacy implications and nuance involved, read [this blog post](https://feeding.cloud.geek.nz/posts/tweaking-referrer-for-privacy-in-firefox/).
+This method provides the same privacy benefit as removing the Referer value. But spoofing has the advantage of being less likely to break websites, as explained [here](https://feeding.cloud.geek.nz/posts/tweaking-referrer-for-privacy-in-firefox/).
 
-## Advice
+xBA uses a combination of global and per-hostname rules, providing the flexibility to always spoof except for precise exceptions needed to prevent breakage.
 
-Use your browser's default Referer settings and rely on xBA for all filtering. Browser policies are all-or-nothing, lacking the per-hostname flexibility of xBA.
+Thus I recommend using your browser's default Referer settings and relying on xBA for all filtering. Browser policies are all-or-nothing, lacking the per-hostname flexibility of xBA.
 
-## Why it was added
+## Example
 
-While there are existing browser extensions specifically for Referer filtering, xBA had become such an important part of my browser workflow that I wanted this new feature to cleanly integrate with it. Given that uMatrix already had a method, I decided my best option was to port it.
+I visit a page on site 1, which needs to fetch an image from site 2 with a URL of `http://img.site2.com/archive/foo.jpg`. So my browser will generate a new HTTP request message to fetch the image, and let's assume that site 1 is okay with the browser's default policy to populate the Referer field with the URL of the current page. (In other words, site 2 will know that its image was requested by this particular page on site 1.)
 
-I'm glad I did. When a broken site needs troubleshooting, it helps to have all methods and data in one tool. Referer spoofing is unlikely to be the root cause, but it's been known to happen and thus needs to be accounted for.
+However, before the request can be sent, xBA filters it and knows that site 2 is a 3rd-party destination. Since I have a rule to spoof to site 2, xBA will change the Referer value to `http://img.site2.com/`.
+
+### Privacy benefit
+
+When site 2 receives the request with the spoofed Referer, it cannot know that the request originated from site 1.
+
+So you can see that having xBA spoof _every_ 3rd-party request can provide a substantial overall privacy benefit.
 
 ## Spoofing rules
 
@@ -20,11 +26,13 @@ Enable **global** 3rd-party Referer spoofing by clicking the check box on the Se
 
 Then you can disable spoofing for specific recipient hostnames, such as:
 
-`spoof-3p-referer-to: example.com false`
-
 `spoof-3p-referer-to: virustotalcloud.appspot.com false`
 
-For any hostname set to `false`, all 3rd-party traffic to it will receive the sending site's actual Referer.
+You can also use a base domain:
+
+`spoof-3p-referer-to: example.com false`
+
+For any hostname or domain set to `false`, all 3rd-party traffic to it will receive the sending site's actual Referer.
 
 ## Logging
 
@@ -33,13 +41,15 @@ Referer filtering is a special operation that cannot be logged the same way as r
 Note that:
 * Console Log message types must be enabled to see Referer activity.
 * Referer activity is only logged to the Console whenever the uBO logger is opened. This keeps all xBA logging fully consistent and doesn't unnecessarily clutter the Console.
-* The spoofed value is *not explicitly logged* because it *always* is the scheme + hostname of the request recipient, which is in the second URL logged for each Console entry. For example, a 3rd-party request to `http://some.site.com/big/image.jpg` will have a spoofed referer value of `http://some.site.com/`.
+* The spoofed value is not explicitly logged because it always is the scheme + hostname of the request recipient, which is in the second URL logged for each Console entry.
 
 Tip: use the Console's text filter bar, e.g. 'spoof' or 'referer'.
 
 ## Advanced settings
 
-By default, only spoofed Referers are logged to the Console, but there are two [Advanced settings](https://github.com/joey04/xulBlock-Advanced/wiki/Advanced-settings) to change this.
+By default, only spoofed Referers are logged to the Console. Two URLs are logged per spoofed entry: first the Referer value, then the request itself.
+
+These two [Advanced settings](https://github.com/joey04/xulBlock-Advanced/wiki/Advanced-settings) can adjust logging behavior:
 
 `logEveryHttpReferer` is default `false`, but when set to `true` xBA will log the Referers of every sent request. This can be useful for troubleshooting or as a learning aid. But it's usually unnecessary and will clutter the Console.
 
